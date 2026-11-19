@@ -126,7 +126,7 @@ export default function AboutPage() {
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
-              Junior Occupational Health and Safety Specialist - Workplace Environment, Indonesian Ministry of Manpower (Nov 2026)              
+              Junior Occupational Health & Safety Specialist - Workplace Environment, Indonesian Ministry of Manpower (Nov 2026)
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
@@ -134,7 +134,7 @@ export default function AboutPage() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
-              Trainer of Trainers Level 4, National Professional Certification Agency (BNSP) (Oct 2026)
+              Trainer of Trainers Level 4, National Professional Certification Agency (BNSP) (May 2026)
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
@@ -204,6 +204,8 @@ export default function AboutPage() {
           </h2>
           <ul className="space-y-1 text-sm">
             {[
+              "Junior OHS Specialist - Workplace Environment, Issued by Indonesian Ministry of Manpower (Nov 2026)",
+              "Junior Industrial Hygienist, Issued by BNSP (Nov 2026)",
               "Training of Trainer Lv 4, Issued by BNSP (May 2026)",
               "OHS Management System Auditor, Issued by Indonesian Ministry of Manpower (Feb 2024)",
               "OHS Expert, Issued by Indonesian Ministry of Manpower	(Dec 2022)",              
