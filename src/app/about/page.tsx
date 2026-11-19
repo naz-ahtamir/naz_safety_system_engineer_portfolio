@@ -126,6 +126,14 @@ export default function AboutPage() {
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
+              Junior Occupational Health and Safety Specialist - Workplace Environment, Indonesian Ministry of Manpower (Nov 2026)              
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-gray-400 shrink-0">—</span>
+              Junior Industrial Hygienist, National Professional Certification Agency (BNSP) (Nov 2026)
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-gray-400 shrink-0">—</span>
               Trainer of Trainers Level 4, National Professional Certification Agency (BNSP) (Oct 2026)
             </li>
             <li className="flex items-start gap-2">
