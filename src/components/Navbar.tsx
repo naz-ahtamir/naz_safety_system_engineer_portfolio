@@ -18,17 +18,17 @@ export default function Navbar() {
       className="py-2"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      <ul className="flex flex-wrap items-center gap-y-1 list-none">
+      <ul className="flex flex-wrap items-center gap-y-2 list-none">
         {navLinks.map((link, i) => {
           const isActive = !link.external && pathname.startsWith(link.href);
-          const className = `uppercase tracking-widest text-sm ${
+          const className = `uppercase tracking-widest text-xs sm:text-sm py-1 inline-block ${
             isActive ? "underline" : "hover:underline"
           }`;
 
           return (
             <li key={link.href} className="flex items-center">
               {i > 0 && (
-                <span className="mx-3 text-gray-400 select-none text-sm">|</span>
+                <span className="mx-2 sm:mx-3 text-gray-400 select-none text-xs sm:text-sm">|</span>
               )}
               {link.external ? (
                 <a

@@ -37,14 +37,14 @@ export default function ActivityCard({ item }: ActivityCardProps) {
       {/* Image area */}
       <div
         className="relative w-full overflow-hidden"
-        style={{ aspectRatio: "4/3", backgroundColor: bgColor }}
+        style={{ aspectRatio: "4/3", backgroundColor: imgError ? bgColor : "#f5f4f1" }}
       >
         {!imgError ? (
           <Image
             src={imageSrc}
             alt={item.title}
             fill
-            className="object-cover"
+            className="object-contain"
             onError={() => setImgError(true)}
             unoptimized
           />
@@ -63,8 +63,8 @@ export default function ActivityCard({ item }: ActivityCardProps) {
           </div>
         )}
 
-        {/* Hover overlay */}
-        <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-90 transition-opacity duration-200 flex items-center justify-center p-4">
+        {/* Hover overlay (desktop) */}
+        <div className="hidden lg:flex absolute inset-0 bg-white opacity-0 group-hover:opacity-90 transition-opacity duration-200 items-center justify-center p-4">
           <p
             className="text-xs text-center leading-relaxed text-black"
             style={{ fontFamily: "var(--font-typewriter)" }}
@@ -76,13 +76,16 @@ export default function ActivityCard({ item }: ActivityCardProps) {
 
       {/* Caption */}
       <div
-        className="p-2"
+        className="px-1 py-2 sm:p-2"
         style={{ fontFamily: "var(--font-typewriter)" }}
       >
-        <p className="text-xs uppercase tracking-wide leading-tight font-bold">
+        <p className="text-xs sm:text-sm lg:text-xs uppercase tracking-wide leading-snug font-bold">
           {item.title}
         </p>
         <p className="text-xs text-gray-500 mt-0.5">{item.year}</p>
+        <p className="lg:hidden text-xs text-gray-600 mt-1.5 leading-relaxed">
+          {item.description}
+        </p>
       </div>
     </div>
   );

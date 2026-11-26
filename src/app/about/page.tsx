@@ -19,13 +19,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div
-      className="flex items-start gap-10 py-10"
+      className="flex flex-col md:flex-row md:items-start gap-8 lg:gap-10 py-6 sm:py-8 lg:py-10"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      {/* LEFT: sticky photo column */}
+      {/* LEFT: photo column (stacked on mobile, sticky sidebar on tablet/desktop) */}
       <aside
-        className="shrink-0"
-        style={{ width: "26rem", position: "sticky", top: "2rem", alignSelf: "flex-start" }}
+        className="w-full max-w-[18rem] sm:max-w-[20rem] mx-auto md:mx-0 md:w-[15rem] lg:w-[20rem] xl:w-[26rem] md:max-w-none shrink-0 md:sticky md:top-8 md:self-start"
       >
         <ProfilePhoto />
         <p className="text-xs text-gray-400 mt-2 uppercase tracking-widest">
@@ -34,14 +33,14 @@ export default function AboutPage() {
       </aside>
 
       {/* RIGHT: scrollable article */}
-      <article className="flex-1 space-y-10 min-w-0">
+      <article className="flex-1 space-y-8 sm:space-y-10 min-w-0">
         {/* Subtitle */}
         {/* <p className="text-sm uppercase tracking-widest text-gray-500">
           Safety System Engineer Assistant
         </p> */}
 
         {/* Bio */}
-        <section className="space-y-4 text-sm leading-snug">
+        <section className="space-y-4 text-sm leading-relaxed lg:leading-snug">
           <p>
             I am an occupational health and safety professional who believes that effective safety management goes beyond meeting regulatory requirements; it is about building systems that genuinely protect people and support responsible operations. Guided by the principle “LIFE ABOVE ALL, NO SAFETY, NO WORK,” I approach safety through structured management systems, risk-based decision-making, consistent field implementation, and continuous improvement. Currently working as a Safety Systems Engineer Assistant in a complex industrial environment, I am involved in evaluating OHSMS performance, conducting audits, identifying hazards, assessing risks, and translating findings into practical improvements. My work also involves developing safety procedures, establishing equipment inspection protocols, supporting emergency preparedness, and delivering safety inductions, toolbox talks, and training to strengthen safety awareness and accountability across the workforce. Through collaboration, analytical thinking, and a hands-on approach, I strive to bridge the gap between safety standards and actual operational practices. Looking ahead, I aim to further develop my expertise in safety management systems, contribute to more effective and integrated OHS practices, and take on greater responsibilities in driving organizational improvement. I believe I can bring a combination of practical field experience, system-oriented thinking, initiative, and a strong commitment to continuous improvement to any organization I become part of. This commitment is also reflected in the principle “力行环保，造福人类，得道多助” — protecting the environment, contributing to the well-being of humanity, and believing that meaningful actions earn the support of others.</p>
         </section>
@@ -126,15 +125,7 @@ export default function AboutPage() {
           <ul className="space-y-2 text-sm">
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
-              Junior Occupational Health & Safety Specialist - Workplace Environment, Indonesian Ministry of Manpower (Nov 2026)
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gray-400 shrink-0">—</span>
-              Junior Industrial Hygienist, National Professional Certification Agency (BNSP) (Nov 2026)
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-gray-400 shrink-0">—</span>
-              Trainer of Trainers Level 4, National Professional Certification Agency (BNSP) (May 2026)
+              Trainer of Trainers Level 4, National Professional Certification Agency (BNSP) (Oct 2026)
             </li>
             <li className="flex items-start gap-2">
               <span className="text-gray-400 shrink-0">—</span>
@@ -204,8 +195,6 @@ export default function AboutPage() {
           </h2>
           <ul className="space-y-1 text-sm">
             {[
-              "Junior OHS Specialist - Workplace Environment, Issued by Indonesian Ministry of Manpower (Nov 2026)",
-              "Junior Industrial Hygienist, Issued by BNSP (Nov 2026)",
               "Training of Trainer Lv 4, Issued by BNSP (May 2026)",
               "OHS Management System Auditor, Issued by Indonesian Ministry of Manpower (Feb 2024)",
               "OHS Expert, Issued by Indonesian Ministry of Manpower	(Dec 2022)",              

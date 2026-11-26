@@ -75,7 +75,7 @@ export const activities = [
 
 export default function ActivitiesPage() {
   return (
-    <article className="space-y-8 py-10" style={{ fontFamily: "var(--font-typewriter)" }}>
+    <article className="space-y-8 py-6 sm:py-8 lg:py-10" style={{ fontFamily: "var(--font-typewriter)" }}>
       {/* <header>
         <h1 className="text-xs uppercase tracking-widest font-bold border-b border-black pb-1">
           Activities
@@ -83,7 +83,7 @@ export default function ActivitiesPage() {
       </header> */}
 
       {/* Photo Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-[1cm]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-6 lg:gap-[1cm]">
         {activities.map((item) => (
           <ActivityCard key={item.id} item={item} />
         ))}

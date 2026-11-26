@@ -9,15 +9,18 @@ export default function ProfilePhoto() {
   return (
     <div
       className="w-full overflow-hidden"
-      style={{ aspectRatio: "3/4", backgroundColor: "#e0ddd8" }}
+      style={{
+        backgroundColor: "#e0ddd8",
+        ...(error ? { aspectRatio: "3/4" } : {}),
+      }}
     >
       {!error ? (
         <Image
           src="/profile.webp"
           alt="Nasaruddin, ST"
-          width={416}
-          height={554}
-          className="w-full h-full object-cover object-top"
+          width={2357}
+          height={2512}
+          className="w-full h-auto block"
           onError={() => setError(true)}
           unoptimized
         />

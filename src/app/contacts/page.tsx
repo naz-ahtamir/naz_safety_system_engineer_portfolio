@@ -17,24 +17,24 @@ export const metadata: Metadata = {
 
 export default function ContactsPage() {
   return (
-    <article className="space-y-10 py-10" style={{ fontFamily: "var(--font-typewriter)" }}>
+    <article className="space-y-8 sm:space-y-10 py-6 sm:py-8 lg:py-10 break-words" style={{ fontFamily: "var(--font-typewriter)" }}>
       {/* <header>
         <h1 className="text-xs uppercase tracking-widest font-bold border-b border-black pb-1">
           Contacts
         </h1>
       </header> */}
 
-      <section className="space-y-2 text-sm">
+      <section className="space-y-2 text-sm leading-relaxed">
         <p>Please direct all inquiries to:</p>
         <p className="mt-3">
-          <a href="mailto:nasaruddin@gem.com.cn" className="hover:underline">
+          <a href="mailto:nasaruddin@gem.com.cn" className="hover:underline inline-block py-0.5">
             nasaruddin@gem.com.cn
           </a>
         </p>
       </section>
 
       {/* Professional Contacts */}
-      <section className="space-y-6 text-sm">
+      <section className="space-y-6 text-sm leading-relaxed">
         <div className="space-y-1">
           <p className="uppercase tracking-widest font-bold text-xs">
             Work Location

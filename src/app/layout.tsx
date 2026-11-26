@@ -144,11 +144,11 @@ export default function RootLayout({
         />
       </head>
       <body className={courierPrime.className}>
-        <div className="min-h-screen flex flex-col max-w-[65vw] px-8 pt-10">
-          <header className="mb-10 space-y-4">
+        <div className="min-h-screen flex flex-col w-full xl:max-w-[65vw] px-5 sm:px-8 pt-6 sm:pt-10 pb-12">
+          <header className="mb-6 sm:mb-10 space-y-3 sm:space-y-4">
             <h1
               className="uppercase font-bold leading-none tracking-tight"
-              style={{ fontSize: "clamp(2rem, 6vw, 3.5rem)" }}
+              style={{ fontSize: "clamp(1.75rem, 6vw, 3.5rem)" }}
             >
               NASARUDDIN, ST
             </h1>
