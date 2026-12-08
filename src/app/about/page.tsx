@@ -273,6 +273,7 @@ export default function AboutPage() {
           </h2>
           <ul className="space-y-1 text-sm">
             {[
+              "Full Stack Software Engineering, Issued by RevoU (Nov 2026)",
               "Junior Occupational Health & Safety Specialist - Workplace Environment, Issued by Indonesian Ministry of Manpower (Nov 2026)",
               "Junior Industrial Hygienist, Issued by BNSP (Nov 2026)",
               "Training of Trainer Lv 4, Issued by BNSP (Oct 2026)",
