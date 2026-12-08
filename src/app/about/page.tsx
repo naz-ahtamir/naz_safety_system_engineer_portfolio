@@ -127,6 +127,16 @@ export default function AboutPage() {
                 year: "April 2013 - September 2022",
                 role: "Act. Branch Manager / Branch Manager / Account Receivable PIC",
                 place: "PT. Nusantara Sakti Group (South Sulawesi & North Maluku, Indonesia)",
+                placements: [
+                  "Act. Branch Manager — Mangkutana, South Sulawesi, Indonesia (January 2022 - September 2022)",
+                  "Account Receivable PIC — Mangkutana, South Sulawesi, Indonesia (June 2020 - January 2022)",
+                  "Account Receivable PIC — Palopo, South Sulawesi, Indonesia (June 2018 - June 2020)",
+                  "Branch Manager — Tana Toraja Regency, South Sulawesi, Indonesia (June 2017 - June 2018)",
+                  "Account Receivable PIC — Makassar, South Sulawesi, Indonesia (June 2015 - June 2017)",
+                  "Account Receivable PIC — Palopo, South Sulawesi, Indonesia (June 2015 - June 2016)",
+                  "Account Receivable PIC — Ternate, North Maluku, Indonesia (June 2014 - June 2015)",
+                  "Account Receivable PIC — Kecamatan Bacan, North Maluku, Indonesia (April 2013 - June 2014)",
+                ],
                 jobdesks: [
                   "Managed Accounts Receivable (AR) and Branch Operations across South Sulawesi and North Maluku, overseeing receivables management and branch/dealer operational activities.",
                   "Led Collection Teams of up to 20 collectors, coordinating daily collection activities and developing collection strategies that achieved approximately 90% of collection targets.",
@@ -152,6 +162,16 @@ export default function AboutPage() {
                   <p className="text-black">{exp.year}</p>
                   <p className="uppercase tracking-wide font-medium">{exp.role}</p>
                   <p className="text-black">{exp.place}</p>
+                  {"placements" in exp && exp.placements && (
+                    <ul className="space-y-0.5 mt-1 text-xs text-gray-600">
+                      {exp.placements.map((placement, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="shrink-0">–</span>
+                          <span>{placement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <ul className="space-y-0.5 mt-1">
                     {exp.jobdesks.map((jd, i) => (
                       <li key={i} className="flex items-start gap-2 text-gray-500">
