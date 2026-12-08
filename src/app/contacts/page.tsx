@@ -27,8 +27,8 @@ export default function ContactsPage() {
       <section className="space-y-2 text-sm leading-relaxed">
         <p>Please direct all inquiries to:</p>
         <p className="mt-3">
-          <a href="mailto:nasaruddin@gem.com.cn" className="hover:underline inline-block py-0.5">
-            nasaruddin@gem.com.cn
+          <a href="mailto:nash.ahtamir@yahoo.com" className="hover:underline inline-block py-0.5">
+            nash.ahtamir@yahoo.com
           </a>
         </p>
       </section>
