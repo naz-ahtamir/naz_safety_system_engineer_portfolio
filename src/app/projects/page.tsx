@@ -44,21 +44,21 @@ export const projects: ProjectItem[] = [
     id: "fatigue-and-ergonomy-monitoring",
     title: "ERM — Fatigue & Ergonomy Monitoring",
     summary:
-      "A web-based occupational health and industrial hygiene application for monitoring worker fatigue and evaluating workplace ergonomics—including posture and workstation/desk ergonomics—with offline-capable field recording and structured K3 report exports.",
+      "A camera-assisted web application designed specifically for office workers to detect fatigue, posture ergonomics, eye health/strain, and work stress directly through the browser—paired with guided relaxation breathing exercises and office stretching routines.",
     background:
-      "Industrial hygiene and workplace environment assessments, such as fatigue screening and ergonomics evaluations, are frequently conducted in operational areas where paper checklists are cumbersome and internet connectivity can be limited. I built this tool to digitize fatigue and ergonomics monitoring into a structured, easy-to-use workflow that supports preventive occupational health management.",
+      "Office-based workers often spend long hours in front of screens without noticing gradual declines in posture, eye comfort, fatigue levels, or rising work stress. Unlike industrial field inspections, office occupational health requires continuous, non-intrusive self-monitoring and immediate preventive habits. I built this application to help office workers check their physical and mental readiness in real time and take guided micro-breaks during the workday.",
     challenge:
-      "Creating a fast, practical assessment interface for on-site inspections that remains reliable in low-connectivity or offline field environments while keeping fatigue and ergonomic evaluation records structured for OHS documentation.",
+      "Running camera-based detection for fatigue, ergonomics, eye health, and work stress smoothly in the browser while keeping the interface calm, private, and actionable—so detection immediately connects to practical recovery guidance rather than just showing numbers.",
     solution:
-      "Developed a lightweight, responsive React web application featuring dedicated fatigue and posture/workstation ergonomics modules, client-side offline persistence, and one-click K3 report export (JSON) for seamless integration into safety reporting.",
+      "Built a responsive browser-based web application that connects to the user's webcam to monitor fatigue, ergonomic posture, eye strain, and stress indicators, seamlessly paired with interactive relaxation breathing guides and desk-friendly stretching routines between work tasks.",
     result:
-      "Streamlined on-site fatigue and ergonomics screening, reduced reliance on manual paper forms during workplace environment inspections, and produced structured digital records for faster OHS follow-up.",
+      "Delivered an accessible, self-service office ergonomics and wellness tool that encourages healthier screen habits, early fatigue and stress awareness, and regular guided recovery breaks throughout the workday.",
     techStack: [
       "React",
       "Vite",
+      "Webcam Integration",
+      "Computer Vision / Browser Detection",
       "Responsive UI",
-      "Offline-First Storage",
-      "JSON Report Export",
     ],
     liveUrl: "https://fatique-and-ergonomy-monitoring-off.vercel.app/",
   },
