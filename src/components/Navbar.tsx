@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const navLinks = [
   { href: "/about", label: "ABOUT", external: false },
   { href: "/activities", label: "ACTIVITIES", external: false },
+  { href: "/projects", label: "PROJECTS", external: false },
   { href: "/contacts", label: "CONTACTS", external: false },
   { href: "/nasaruddin-st.pdf", label: "RESUME", external: true },
 ];
