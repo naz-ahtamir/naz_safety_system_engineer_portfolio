@@ -23,7 +23,7 @@ const DESKTOP_HEIGHT = 960;
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(416 / DESKTOP_WIDTH);
+  const [scale, setScale] = useState(544 / DESKTOP_WIDTH);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -47,9 +47,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       className="flex flex-col md:flex-row md:items-start gap-8 lg:gap-10"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      {/* LEFT: clickable scaled desktop embed column (matches /about aside layout) */}
+      {/* LEFT: clickable scaled desktop embed column (matches /about aside layout, +30% wider) */}
       {project.liveUrl && (
-        <aside className="w-full max-w-[20rem] mx-auto md:mx-0 md:w-[15rem] lg:w-[20rem] xl:w-[26rem] md:max-w-none shrink-0 md:sticky md:top-8 md:self-start">
+        <aside className="w-full max-w-[26rem] mx-auto md:mx-0 md:w-[19.5rem] lg:w-[26rem] xl:w-[34rem] md:max-w-none shrink-0 md:sticky md:top-8 md:self-start">
           <a
             href={project.liveUrl}
             target="_blank"
