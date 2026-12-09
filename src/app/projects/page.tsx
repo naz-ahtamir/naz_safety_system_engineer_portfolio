@@ -70,8 +70,12 @@ export default function ProjectsPage() {
       className="space-y-12 py-6 sm:py-8 lg:py-10"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+      {projects.map((project, index) => (
+        <ProjectCard
+          key={project.id}
+          project={project}
+          reverse={index % 2 === 1}
+        />
       ))}
     </div>
   );

@@ -16,12 +16,13 @@ export interface ProjectItem {
 
 interface ProjectCardProps {
   project: ProjectItem;
+  reverse?: boolean;
 }
 
 const DESKTOP_WIDTH = 1280;
 const DESKTOP_HEIGHT = 960;
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, reverse = false }: ProjectCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(544 / DESKTOP_WIDTH);
 
@@ -44,7 +45,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <div
-      className="flex flex-col md:flex-row md:items-start gap-8 lg:gap-10"
+      className={`flex flex-col ${
+        reverse ? "md:flex-row-reverse" : "md:flex-row"
+      } md:items-start gap-8 lg:gap-10`}
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
       {/* LEFT: clickable scaled desktop embed column (matches /about aside layout, +30% wider) */}
@@ -81,8 +84,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </aside>
       )}
 
-      {/* RIGHT: project narrative */}
-      <article className="flex-1 space-y-6 min-w-0">
+      {/* RIGHT (or LEFT when reversed): project narrative */}
+      <article
+        className={`flex-1 space-y-6 min-w-0 ${
+          reverse ? "md:text-right" : ""
+        }`}
+      >
         <header className="border-b border-black pb-2">
           <h2 className="text-sm sm:text-base uppercase tracking-wider font-bold">
             {project.title}
@@ -133,7 +140,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
               Tech Stack
             </h3>
-            <ul className="flex flex-wrap gap-2 list-none">
+            <ul
+              className={`flex flex-wrap gap-2 list-none ${
+                reverse ? "md:justify-end" : ""
+              }`}
+            >
               {project.techStack.map((tech) => (
                 <li
                   key={tech}
