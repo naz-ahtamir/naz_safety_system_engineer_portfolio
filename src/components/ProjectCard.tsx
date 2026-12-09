@@ -1,12 +1,6 @@
-"use client";
-
-import { useState } from "react";
-
 export interface ProjectItem {
   id: string;
   title: string;
-  year: string;
-  status?: string;
   summary: string;
   background: string;
   challenge: string;
@@ -14,7 +8,6 @@ export interface ProjectItem {
   result?: string;
   techStack: string[];
   liveUrl?: string;
-  repoUrl?: string;
 }
 
 interface ProjectCardProps {
@@ -22,154 +15,101 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const [showEmbed, setShowEmbed] = useState(true);
-
   return (
-    <section
-      className="space-y-5 border-b border-gray-200 pb-10 last:border-b-0 last:pb-0"
+    <div
+      className="flex flex-col md:flex-row md:items-start gap-8 lg:gap-10"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      {/* Project Header */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-black pb-2">
-        <div>
+      {/* LEFT: clickable embed column (matches /about aside layout) */}
+      {project.liveUrl && (
+        <aside className="w-full max-w-[20rem] mx-auto md:mx-0 md:w-[15rem] lg:w-[20rem] xl:w-[26rem] md:max-w-none shrink-0 md:sticky md:top-8 md:self-start">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.title}`}
+            className="block w-full overflow-hidden border border-black bg-white hover:opacity-90 transition-opacity"
+          >
+            <div className="relative w-full aspect-[4/3] overflow-hidden">
+              <iframe
+                src={project.liveUrl}
+                title={project.title}
+                scrolling="no"
+                tabIndex={-1}
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin"
+                className="w-full h-full border-0 pointer-events-none select-none overflow-hidden bg-white"
+              />
+            </div>
+          </a>
+        </aside>
+      )}
+
+      {/* RIGHT: project narrative */}
+      <article className="flex-1 space-y-6 min-w-0">
+        <header className="border-b border-black pb-2">
           <h2 className="text-sm sm:text-base uppercase tracking-wider font-bold">
             {project.title}
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
-            {project.year}
-            {project.status ? ` · ${project.status}` : ""}
-          </p>
-        </div>
+        </header>
 
-        {(project.liveUrl || project.repoUrl) && (
-          <div className="flex flex-wrap items-center gap-4 text-xs uppercase tracking-widest">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-gray-600"
-              >
-                Open Live Site ↗
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-gray-600"
-              >
-                Repository ↗
-              </a>
-            )}
-          </div>
-        )}
-      </div>
+        <div className="space-y-5 text-sm leading-relaxed">
+          <section className="space-y-1.5">
+            <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
+              Overview
+            </h3>
+            <p>{project.summary}</p>
+          </section>
 
-      {/* Details */}
-      <div className="space-y-4 text-sm leading-relaxed">
-        <div>
-          <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-1">
-            Overview
-          </p>
-          <p>{project.summary}</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <div>
-            <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-1">
+          <section className="space-y-1.5">
+            <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
               Background
-            </p>
+            </h3>
             <p className="text-gray-700">{project.background}</p>
-          </div>
+          </section>
 
-          <div>
-            <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-1">
+          <section className="space-y-1.5">
+            <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
               Challenge
-            </p>
+            </h3>
             <p className="text-gray-700">{project.challenge}</p>
-          </div>
+          </section>
 
           {project.solution && (
-            <div>
-              <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-1">
+            <section className="space-y-1.5">
+              <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
                 Solution
-              </p>
+              </h3>
               <p className="text-gray-700">{project.solution}</p>
-            </div>
+            </section>
           )}
 
           {project.result && (
-            <div>
-              <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-1">
+            <section className="space-y-1.5">
+              <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
                 Result &amp; Impact
-              </p>
+              </h3>
               <p className="text-gray-700">{project.result}</p>
-            </div>
+            </section>
           )}
-        </div>
 
-        {/* Tech Stack */}
-        <div>
-          <p className="text-xs uppercase tracking-widest font-bold text-gray-700 mb-2">
-            Tech Stack
-          </p>
-          <ul className="flex flex-wrap gap-2 list-none">
-            {project.techStack.map((tech) => (
-              <li
-                key={tech}
-                className="text-xs border border-gray-300 px-2.5 py-1 bg-neutral-50"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* Live Site Embed */}
-      {project.liveUrl && (
-        <div className="space-y-2 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="uppercase tracking-widest font-bold text-gray-700">
-              Live Preview
-            </span>
-            <button
-              type="button"
-              onClick={() => setShowEmbed((prev) => !prev)}
-              className="underline text-gray-600 hover:text-black cursor-pointer uppercase tracking-wider"
-            >
-              {showEmbed ? "Hide Preview" : "Show Preview"}
-            </button>
-          </div>
-
-          {showEmbed && (
-            <div className="w-full border border-black bg-neutral-50 overflow-hidden">
-              <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-gray-300 bg-white text-xs text-gray-500">
-                <span className="truncate">{project.liveUrl}</span>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 underline hover:text-black"
+          <section className="space-y-2">
+            <h3 className="text-xs uppercase tracking-widest font-bold text-gray-700">
+              Tech Stack
+            </h3>
+            <ul className="flex flex-wrap gap-2 list-none">
+              {project.techStack.map((tech) => (
+                <li
+                  key={tech}
+                  className="text-xs border border-gray-300 px-2.5 py-1 bg-neutral-50"
                 >
-                  Open ↗
-                </a>
-              </div>
-              <div className="relative w-full aspect-[4/3] sm:aspect-[16/10]">
-                <iframe
-                  src={project.liveUrl}
-                  title={`${project.title} live preview`}
-                  className="w-full h-full border-0 bg-white"
-                  loading="lazy"
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                />
-              </div>
-            </div>
-          )}
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      )}
-    </section>
+      </article>
+    </div>
   );
 }
