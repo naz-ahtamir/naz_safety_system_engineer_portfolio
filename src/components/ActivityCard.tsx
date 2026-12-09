@@ -37,14 +37,14 @@ export default function ActivityCard({ item }: ActivityCardProps) {
       {/* Image area */}
       <div
         className="relative w-full overflow-hidden"
-        style={{ aspectRatio: "4/3", backgroundColor: imgError ? bgColor : "#f5f4f1" }}
+        style={{ aspectRatio: "4/3", backgroundColor: bgColor }}
       >
         {!imgError ? (
           <Image
             src={imageSrc}
             alt={item.title}
             fill
-            className="object-contain"
+            className="object-cover"
             onError={() => setImgError(true)}
             unoptimized
           />
