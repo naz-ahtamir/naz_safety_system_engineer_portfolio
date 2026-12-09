@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -14,13 +18,36 @@ interface ProjectCardProps {
   project: ProjectItem;
 }
 
+const DESKTOP_WIDTH = 1280;
+const DESKTOP_HEIGHT = 960;
+
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(416 / DESKTOP_WIDTH);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateScale = () => {
+      const width = el.getBoundingClientRect().width;
+      if (width > 0) {
+        setScale(width / DESKTOP_WIDTH);
+      }
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
       className="flex flex-col md:flex-row md:items-start gap-8 lg:gap-10"
       style={{ fontFamily: "var(--font-typewriter)" }}
     >
-      {/* LEFT: clickable embed column (matches /about aside layout) */}
+      {/* LEFT: clickable scaled desktop embed column (matches /about aside layout) */}
       {project.liveUrl && (
         <aside className="w-full max-w-[20rem] mx-auto md:mx-0 md:w-[15rem] lg:w-[20rem] xl:w-[26rem] md:max-w-none shrink-0 md:sticky md:top-8 md:self-start">
           <a
@@ -30,7 +57,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             aria-label={`Open ${project.title}`}
             className="block w-full overflow-hidden border border-black bg-white hover:opacity-90 transition-opacity"
           >
-            <div className="relative w-full aspect-[4/3] overflow-hidden">
+            <div
+              ref={containerRef}
+              className="relative w-full aspect-[4/3] overflow-hidden bg-white"
+            >
               <iframe
                 src={project.liveUrl}
                 title={project.title}
@@ -38,7 +68,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 tabIndex={-1}
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin"
-                className="w-full h-full border-0 pointer-events-none select-none overflow-hidden bg-white"
+                className="absolute top-0 left-0 border-0 pointer-events-none select-none overflow-hidden bg-white"
+                style={{
+                  width: `${DESKTOP_WIDTH}px`,
+                  height: `${DESKTOP_HEIGHT}px`,
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top left",
+                }}
               />
             </div>
           </a>
