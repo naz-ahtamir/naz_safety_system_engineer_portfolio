@@ -40,6 +40,28 @@ export const projects: ProjectItem[] = [
     ],
     liveUrl: "https://erm-system-information.vercel.app/",
   },
+  {
+    id: "fatigue-and-ergonomy-monitoring",
+    title: "ERM — Fatigue & Ergonomy Monitoring",
+    summary:
+      "A web-based occupational health and industrial hygiene application for monitoring worker fatigue and evaluating workplace ergonomics—including posture and workstation/desk ergonomics—with offline-capable field recording and structured K3 report exports.",
+    background:
+      "Industrial hygiene and workplace environment assessments, such as fatigue screening and ergonomics evaluations, are frequently conducted in operational areas where paper checklists are cumbersome and internet connectivity can be limited. I built this tool to digitize fatigue and ergonomics monitoring into a structured, easy-to-use workflow that supports preventive occupational health management.",
+    challenge:
+      "Creating a fast, practical assessment interface for on-site inspections that remains reliable in low-connectivity or offline field environments while keeping fatigue and ergonomic evaluation records structured for OHS documentation.",
+    solution:
+      "Developed a lightweight, responsive React web application featuring dedicated fatigue and posture/workstation ergonomics modules, client-side offline persistence, and one-click K3 report export (JSON) for seamless integration into safety reporting.",
+    result:
+      "Streamlined on-site fatigue and ergonomics screening, reduced reliance on manual paper forms during workplace environment inspections, and produced structured digital records for faster OHS follow-up.",
+    techStack: [
+      "React",
+      "Vite",
+      "Responsive UI",
+      "Offline-First Storage",
+      "JSON Report Export",
+    ],
+    liveUrl: "https://fatique-and-ergonomy-monitoring-off.vercel.app/",
+  },
 ];
 
 export default function ProjectsPage() {
