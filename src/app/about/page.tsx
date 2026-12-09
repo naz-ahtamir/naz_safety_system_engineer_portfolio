@@ -255,8 +255,12 @@ export default function AboutPage() {
               "Risk and Hazard Management : HIRADC, Job Safety Analysis, LOTO, MSDS, CSMS",
               "Training and Development : Safety Training, Safety Induction, Toolbox Meeting, TNA",
               "Emergency Management: Emergency Response Plan, Accident Investigation, Firefighting, First Aid",
-              "OHS Digitalization & Software : JavaScript, TypeScript, NextJS, React, NestJS, PostgreSQL (Supabase), MongoDB",
               "Leadership : Safety Leadership",
+              "Programming Languages : JavaScript, TypeScript",
+              "Frontend Development : Next.js, React, Tailwind CSS, HTML/CSS",
+              "Backend Development : NestJS, Node.js, REST API",
+              "Database Management : PostgreSQL (Supabase), MongoDB",
+              "Software Engineering & Tools : Git, GitHub, OHS System Digitalization",
             ].map((skill) => (
               <li key={skill} className="flex items-start gap-2">
                 <span className="text-gray-400 shrink-0">—</span>
