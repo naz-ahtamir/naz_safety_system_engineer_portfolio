@@ -8,7 +8,7 @@ const navLinks = [
   { href: "/activities", label: "ACTIVITIES", external: false },
   { href: "/projects", label: "PROJECTS", external: false },
   { href: "/contacts", label: "CONTACTS", external: false },
-  { href: "/nasaruddin-st.pdf", label: "RESUME", external: true },
+  { href: "/ATS_CV_Nasaruddin_ST.pdf", label: "RESUME", external: true },
 ];
 
 export default function Navbar() {
